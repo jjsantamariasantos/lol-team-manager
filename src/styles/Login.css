@@ -1,0 +1,586 @@
+
+/* =====================================================
+   IMPORTACIÓN DE FUENTES
+   Cargamos Inter desde Google Fonts con diferentes pesos.
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+
+/* =====================================================
+   VARIABLES Y CONFIGURACIÓN GLOBAL
+   Definimos los estilos generales de toda la aplicación.
+   ===================================================== */
+
+:root {
+  /* Fuente principal de la aplicación */
+  font-family: 'Inter', sans-serif;
+
+  /* Color de texto y fondo predeterminados */
+  color: #E7E5F2;
+  background: #11131C;
+
+  /* Evita que el navegador genere fuentes artificiales */
+  font-synthesis: none;
+}
+
+
+/* Aplicamos box-sizing a todos los elementos.
+   Así, el padding y el borde se incluyen en el tamaño total. */
+
+* {
+  box-sizing: border-box;
+}
+
+
+/* Configuración básica del documento */
+
+body {
+  /* Eliminamos el margen predeterminado del navegador */
+  margin: 0;
+
+  /* Evitamos que la página sea más estrecha que 320px */
+  min-width: 320px;
+}
+
+
+/* Los botones y campos de texto heredan la fuente global */
+
+button, input {
+  font: inherit;
+}
+
+
+/* =====================================================
+   PÁGINA DE LOGIN
+   Contenedor principal de la pantalla de autenticación.
+   ===================================================== */
+
+.login-page {
+  /* La página ocupa como mínimo toda la altura de la ventana */
+  min-height: 100vh;
+
+  /* Permite posicionar elementos decorativos en su interior */
+  position: relative;
+
+  /* Oculta cualquier elemento que sobresalga del contenedor */
+  overflow: hidden;
+
+  /* Fondo con un degradado radial violeta sobre un fondo oscuro */
+  background:
+    radial-gradient(ellipse at 50% 45%, #292344 0%, transparent 42%),
+    #11131C;
+}
+
+
+/* =====================================================
+   EFECTO DECORATIVO DEL FONDO
+   Crea círculos concéntricos alrededor del formulario.
+   ===================================================== */
+
+.background-glow {
+  /* Dimensiones del círculo decorativo */
+  position: absolute;
+  width: 650px;
+  height: 650px;
+
+  /* Borde circular con transparencia */
+  border: 1px solid #8B7CFF33;
+  border-radius: 50%;
+
+  /* Colocamos el círculo en el centro de la pantalla */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  /* Creamos dos anillos exteriores mediante sombras */
+  box-shadow: 0 0 0 80px #8B7CFF0a,
+              0 0 0 160px #8B7CFF08;
+
+  /* Evita que el elemento interfiera con los clics */
+  pointer-events: none;
+}
+
+
+/* =====================================================
+   BARRA SUPERIOR
+   Contiene el nombre de la aplicación y el portal.
+   ===================================================== */
+
+.topbar {
+  position: relative;
+
+  /* La barra aparece por encima de los elementos decorativos */
+  z-index: 1;
+
+  /* Altura y separación horizontal */
+  height: 85px;
+  padding: 0 6%;
+
+  /* Distribuimos el contenido horizontalmente */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  /* Línea divisoria inferior con transparencia */
+  border-bottom: 1px solid #ffffff0d;
+}
+
+
+/* Contenedor del logotipo y nombre de la aplicación */
+
+.brand {
+  display: flex;
+  align-items: center;
+
+  /* Separación entre icono y texto */
+  gap: 12px;
+
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+
+/* Destacamos la palabra MANAGER con el color violeta claro */
+
+.brand strong {
+  color: #B5A9FF;
+}
+
+
+/* Cuadro que contiene el icono de la aplicación */
+
+.brand-icon {
+  display: grid;
+
+  /* Centra el icono en ambas direcciones */
+  place-items: center;
+
+  color: #B5A9FF;
+  background: #292642;
+  border: 1px solid #6558A5;
+  border-radius: 10px;
+}
+
+
+/* Dimensiones del cuadro del icono */
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+}
+
+
+/* Indicador del portal del equipo */
+
+.portal-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #A3A1B8;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+
+/* Pequeño punto violeta junto al texto TEAM PORTAL */
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+
+  /* Convertimos el elemento en un círculo */
+  border-radius: 50%;
+
+  background: #8B7CFF;
+
+  /* Añadimos un pequeño resplandor */
+  box-shadow: 0 0 10px #8B7CFF;
+}
+
+
+/* =====================================================
+   CONTENEDOR CENTRAL
+   Posiciona la tarjeta de login en el centro de la página.
+   ===================================================== */
+
+.login-container {
+  position: relative;
+  z-index: 1;
+
+  /* Ocupa el espacio restante bajo la barra superior */
+  min-height: calc(100vh - 85px);
+
+  /* Centramos vertical y horizontalmente su contenido */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  /* Espaciado interior */
+  padding: 50px 20px 25px;
+}
+
+
+/* =====================================================
+   TARJETA DE LOGIN
+   Panel principal que contiene el formulario.
+   ===================================================== */
+
+.login-card {
+  /* Ocupa todo el ancho disponible hasta un máximo de 430px */
+  width: 100%;
+  max-width: 430px;
+
+  /* Espacio interior de la tarjeta */
+  padding: 40px;
+
+  /* Fondo oscuro ligeramente transparente */
+  background: #191B29ed;
+
+  /* Borde y esquinas redondeadas */
+  border: 1px solid #ffffff16;
+  border-radius: 15px;
+
+  /* Sombra para dar profundidad a la tarjeta */
+  box-shadow: 0 25px 90px #00000066;
+}
+
+
+/* Estilos para un posible icono dentro de la tarjeta */
+
+.card-icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 30px;
+}
+
+
+/* =====================================================
+   ENCABEZADO DEL FORMULARIO
+   Estilos del texto TEAM ACCESS, título y descripción.
+   ===================================================== */
+
+/* Texto pequeño que aparece sobre el título */
+
+.eyebrow {
+  color: #B5A9FF;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+
+/* Título principal de bienvenida */
+
+.heading h1 {
+  margin: 12px 0 8px;
+  font-size: 32px;
+  letter-spacing: -1.5px;
+}
+
+
+/* Texto descriptivo debajo del título */
+
+.heading p {
+  color: #A3A1B8;
+  font-size: 13px;
+  margin: 0 0 32px;
+}
+
+
+/* =====================================================
+   FORMULARIO
+   Organización vertical de los campos de autenticación.
+   ===================================================== */
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Etiquetas de los campos del formulario */
+
+form > label {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+
+/* Estilos comunes para los campos de email y contraseña */
+
+form > input, .password-field input {
+  width: 100%;
+  height: 47px;
+
+  /* Separación entre el texto y los bordes */
+  padding: 0 14px;
+
+  color: #E7E5F2;
+  background: #11131C;
+
+  border: 1px solid #34354D;
+  border-radius: 7px;
+
+  /* Quitamos el contorno predeterminado del navegador */
+  outline: none;
+
+  font-size: 12px;
+
+  /* Separación inferior entre campos */
+  margin-bottom: 23px;
+}
+
+
+/* Cambiamos el borde cuando el usuario selecciona un campo */
+
+form input:focus {
+  border-color: #8B7CFF;
+}
+
+
+/* Color del texto de ejemplo dentro de los campos */
+
+form input::placeholder {
+  color: #77758F;
+}
+
+
+/* =====================================================
+   CAMPO DE CONTRASEÑA
+   Permite colocar el botón del ojo dentro del campo.
+   ===================================================== */
+
+.password-field {
+  /* Sirve como referencia para posicionar el botón del ojo */
+  position: relative;
+}
+
+
+/* Reservamos espacio a la derecha para el botón del ojo */
+
+.password-field input {
+  padding-right: 45px;
+}
+
+
+/* Botón que permite mostrar u ocultar la contraseña */
+
+.eye-button {
+  /* Posicionamiento dentro del campo de contraseña */
+  position: absolute;
+  right: 12px;
+  top: 12px;
+
+  color: #A3A1B8;
+  background: none;
+  border: none;
+
+  /* Indicamos que el elemento es interactivo */
+  cursor: pointer;
+}
+
+
+/* =====================================================
+   OPCIONES ADICIONALES
+   Casilla Remember me y enlace de recuperación.
+   ===================================================== */
+
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  /* Ajustamos el espacio respecto al campo anterior */
+  margin: -4px 0 25px;
+
+  font-size: 10px;
+}
+
+
+/* Alineación de la casilla Remember me y su texto */
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #A3A1B8;
+}
+
+
+/* Color personalizado de la casilla */
+
+.remember input {
+  accent-color: #8B7CFF;
+}
+
+
+/* =====================================================
+   ENLACES
+   Estilos generales para los enlaces de la aplicación.
+   ===================================================== */
+
+a {
+  color: #B5A9FF;
+  text-decoration: none;
+}
+
+
+/* Cambiamos el color cuando el usuario pasa el cursor */
+
+a:hover {
+  color: #D0C8FF;
+}
+
+
+/* =====================================================
+   BOTÓN DE INICIO DE SESIÓN
+   Estilo principal del botón LOG IN.
+   ===================================================== */
+
+.login-button {
+  width: 100%;
+  height: 49px;
+
+  /* Centramos texto e icono */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  /* Colores del botón */
+  color: #11131C;
+  background: #8B7CFF;
+
+  border: none;
+  border-radius: 7px;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+  /* Suaviza los cambios visuales */
+  transition: .2s;
+}
+
+
+/* Efecto visual al pasar el cursor sobre el botón */
+
+.login-button:hover {
+  background: #B5A9FF;
+
+  /* Desplaza ligeramente el botón hacia arriba */
+  transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   REGISTRO Y SOLICITUD DE ACCESO
+   Parte inferior de la tarjeta de login.
+   ===================================================== */
+
+.register {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+
+  /* Separación respecto al botón de login */
+  margin-top: 28px;
+  padding-top: 23px;
+
+  /* Línea divisoria superior */
+  border-top: 1px solid #ffffff12;
+
+  font-size: 11px;
+  color: #A3A1B8;
+}
+
+
+/* Destacamos el enlace para solicitar acceso */
+
+.register a {
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   PIE DE PÁGINA
+   Información secundaria situada debajo de la tarjeta.
+   ===================================================== */
+
+.login-footer {
+  width: 100%;
+  max-width: 430px;
+
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 30px;
+
+  color: #77758F;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+
+/* =====================================================
+   MENSAJES DE ERROR
+   Estilo del mensaje que aparece si falla el login.
+   ===================================================== */
+
+.login-error {
+  color: #F05B75;
+  font-size: 11px;
+
+  /* Ajustamos la separación respecto a los elementos cercanos */
+  margin: -10px 0 18px;
+}
+
+
+/* =====================================================
+   ESTADO DESHABILITADO DEL BOTÓN
+   Se aplica mientras se está procesando el inicio de sesión.
+   ===================================================== */
+
+.login-button:disabled {
+  /* Reducimos la opacidad para indicar que no está disponible */
+  opacity: 0.6;
+
+  /* Indicamos que no se puede interactuar con él */
+  cursor: not-allowed;
+
+  /* Evitamos que se desplace al pasar el cursor */
+  transform: none;
+}
+
+
+/* =====================================================
+   DISEÑO RESPONSIVE
+   Adaptamos la interfaz a pantallas de hasta 500px.
+   ===================================================== */
+
+@media (max-width: 500px) {
+
+  /* Reducimos el espacio interior de la tarjeta */
+  .login-card {
+    padding: 28px 23px;
+  }
+
+  /* Reducimos los márgenes de la barra superior */
+  .topbar {
+    padding: 0 20px;
+  }
+
+  /* Reducimos el tamaño del texto del pie de página */
+  .login-footer {
+    font-size: 8px;
+  }
+}

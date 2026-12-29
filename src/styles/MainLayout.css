@@ -1,0 +1,39 @@
+
+/* Contenedor general de todas las páginas privadas. */
+.main-layout {
+min-height: 100vh;
+width: 100%;
+}
+
+/* Mantiene la barra lateral fija durante el desplazamiento. */
+.main-layout .sidebar {
+position: fixed;
+top: 0;
+left: 0;
+width: 250px;
+height: 100vh;
+overflow-y: auto;
+z-index: 1000;
+}
+
+/* Reserva el espacio necesario para evitar que el contenido quede debajo de la barra lateral. */
+.main-content {
+margin-left: 250px;
+width: calc(100% - 250px);
+min-height: 100vh;
+box-sizing: border-box;
+}
+
+/* Adapta la distribución a dispositivos con pantallas pequeñas. */
+@media (max-width: 760px) {
+/* Oculta la barra lateral en pantallas pequeñas. */
+.main-layout .sidebar {
+display: none;
+}
+
+/* Permite que el contenido ocupe todo el ancho disponible. */
+.main-content {
+margin-left: 0;
+width: 100%;
+}
+}

@@ -1,0 +1,623 @@
+
+/* =========================================
+ESTRUCTURA GENERAL
+========================================= */
+
+/* Contenedor de la página de campeones dentro del layout compartido. */
+.champions-layout {
+width: 100%;
+min-height: 100vh;
+}
+
+/* =========================================
+PÁGINA PRINCIPAL
+========================================= */
+
+/* Contenido principal: el espacio lateral lo gestiona MainLayout. */
+.champions-page {
+width: 100%;
+min-width: 0;
+min-height: 100vh;
+padding: 36px;
+box-sizing: border-box;
+color: #E7E5F2;
+background: #11131C;
+}
+
+/* =========================================
+CABECERA
+========================================= */
+
+/* Distribuye el título y el contador en extremos opuestos. */
+.champions-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 32px;
+}
+
+/* Texto pequeño que identifica la sección. */
+.champions-eyebrow {
+color: #8B7CFF;
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 1.5px;
+}
+
+/* Título principal de la página. */
+.champions-header h1 {
+font-size: 30px;
+margin: 8px 0;
+}
+
+/* Descripción secundaria debajo del título. */
+.champions-header p {
+color: #A3A1B8;
+font-size: 13px;
+}
+
+/* Indicador del número total de campeones. */
+.champions-total {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 12px 16px;
+border: 1px solid #302D49;
+border-radius: 10px;
+color: #B5A9FF;
+background: #191B29;
+font-size: 13px;
+}
+
+/* =========================================
+BOTÓN VOLVER AL DASHBOARD
+========================================= */
+
+/* Botón que permite regresar a la página principal. */
+.champions-back-button {
+display: flex;
+align-items: center;
+gap: 8px;
+margin-bottom: 20px;
+padding: 8px 12px;
+border: 1px solid #302D49;
+border-radius: 7px;
+background: #191B29;
+color: #A3A1B8;
+font-size: 12px;
+cursor: pointer;
+transition: 0.2s;
+}
+
+/* Efecto visual al pasar el ratón por el botón. */
+.champions-back-button:hover {
+border-color: #8B7CFF;
+color: #B5A9FF;
+background: #222438;
+}
+
+/* =========================================
+BUSCADOR Y FILTROS
+========================================= */
+
+/* Agrupa verticalmente el buscador y los filtros. */
+.champions-toolbar {
+display: flex;
+flex-direction: column;
+gap: 20px;
+margin-bottom: 26px;
+}
+
+/* Contenedor visual del campo de búsqueda. */
+.champions-search {
+display: flex;
+align-items: center;
+gap: 12px;
+max-width: 420px;
+padding: 12px 15px;
+border: 1px solid #302D49;
+border-radius: 9px;
+background: #191B29;
+color: #A3A1B8;
+}
+
+/* Resalta el buscador cuando el usuario escribe en él. */
+.champions-search:focus-within {
+border-color: #8B7CFF;
+}
+
+/* Campo de texto del buscador. */
+.champions-search input {
+width: 100%;
+border: none;
+outline: none;
+color: #E7E5F2;
+background: transparent;
+font-size: 13px;
+}
+
+/* Color del texto de ayuda del buscador. */
+.champions-search input::placeholder {
+color: #77758D;
+}
+
+/* Distribución horizontal de los botones de filtrado. */
+.champions-filters {
+display: flex;
+flex-wrap: wrap;
+gap: 9px;
+}
+
+/* Estilo general de los botones de clase. */
+.champions-filters button {
+padding: 8px 15px;
+border: 1px solid #302D49;
+border-radius: 7px;
+background: #191B29;
+color: #A3A1B8;
+cursor: pointer;
+font-size: 12px;
+transition: 0.2s;
+}
+
+/* Efecto visual al pasar el ratón por un filtro. */
+.champions-filters button:hover {
+border-color: #8B7CFF;
+color: #E7E5F2;
+}
+
+/* Apariencia del filtro actualmente seleccionado. */
+.champions-filters button.active {
+border-color: #8B7CFF;
+background: #302B55;
+color: #B5A9FF;
+}
+
+/* =========================================
+RESULTADOS
+========================================= */
+
+/* Texto que indica cuántos campeones se están mostrando. */
+.champions-results {
+margin-bottom: 16px;
+color: #A3A1B8;
+font-size: 12px;
+}
+
+/* Cuadrícula adaptable al ancho disponible. */
+.champions-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+gap: 16px;
+}
+
+/* =========================================
+TARJETAS DE CAMPEONES
+========================================= */
+
+/* Contenedor individual de cada campeón. */
+.champion-card {
+overflow: hidden;
+border: 1px solid #27283A;
+border-radius: 10px;
+background: #191B29;
+transition: transform 0.2s, border-color 0.2s;
+}
+
+/* Efecto de elevación al pasar el ratón por una tarjeta. */
+.champion-card:hover {
+transform: translateY(-4px);
+border-color: #8B7CFF;
+}
+
+/* Imagen del campeón y dimensiones del espacio reservado. */
+.champion-card img,
+.champion-image-placeholder {
+display: block;
+width: 100%;
+aspect-ratio: 1;
+object-fit: cover;
+background: #222438;
+}
+
+/* Elemento alternativo cuando no hay imagen disponible. */
+.champion-image-placeholder {
+display: flex;
+justify-content: center;
+align-items: center;
+color: #8B7CFF;
+}
+
+/* Información textual situada debajo de la imagen. */
+.champion-info {
+padding: 12px;
+}
+
+/* Nombre del campeón: evita que nombres largos deformen la tarjeta. */
+.champion-info h3 {
+overflow: hidden;
+color: #E7E5F2;
+font-size: 13px;
+font-weight: 600;
+text-overflow: ellipsis;
+white-space: nowrap;
+}
+
+/* Etiquetas que indican las clases del campeón. */
+.champion-info span {
+display: block;
+margin-top: 6px;
+color: #8F8DA5;
+font-size: 10px;
+}
+
+/* =========================================
+MENSAJES Y ERRORES
+========================================= */
+
+/* Mensajes de carga y ausencia de resultados. */
+.champions-message {
+padding: 50px 20px;
+color: #A3A1B8;
+text-align: center;
+}
+
+/* Diferencia visual para los mensajes de error. */
+.champions-error {
+color: #F05B75;
+}
+
+
+/* Hace que las tarjetas de campeones sean interactivas. */
+.champion-card {
+cursor: pointer;
+transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.champion-card:hover {
+transform: translateY(-5px);
+border-color: #8B7CFF;
+}
+
+/* Fondo oscuro que cubre la aplicación al abrir el modal. */
+.champion-modal-overlay {
+position: fixed;
+inset: 0;
+z-index: 2000;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 24px;
+background: rgba(5, 6, 12, 0.85);
+backdrop-filter: blur(8px);
+}
+
+/* Contenedor principal de la ficha. */
+.champion-modal {
+position: relative;
+width: 100%;
+max-width: 1050px;
+max-height: 92vh;
+overflow-y: auto;
+background: #191B29;
+border: 1px solid #33334B;
+border-radius: 16px;
+color: #E7E5F2;
+}
+
+/* Botón para cerrar el modal. */
+.champion-modal-close {
+position: absolute;
+top: 18px;
+right: 18px;
+z-index: 5;
+display: flex;
+align-items: center;
+justify-content: center;
+width: 40px;
+height: 40px;
+border: 1px solid rgba(255,255,255,0.2);
+border-radius: 50%;
+background: rgba(17,19,28,0.8);
+color: #fff;
+cursor: pointer;
+}
+
+.champion-modal-close:hover {
+background: #8B7CFF;
+}
+
+/* Portada del campeón. */
+.champion-modal-hero {
+min-height: 360px;
+display: flex;
+align-items: center;
+background-position: center 25%;
+background-size: cover;
+background-repeat: no-repeat;
+border-bottom: 1px solid #33334B;
+}
+
+.champion-modal-hero-content {
+max-width: 620px;
+padding: 55px 45px;
+}
+
+.champion-modal-hero h2 {
+margin: 12px 0 0;
+font-size: 46px;
+font-weight: 800;
+}
+
+.champion-modal-hero h3 {
+margin: 4px 0 18px;
+color: #B5A9FF;
+font-size: 17px;
+font-weight: 500;
+text-transform: capitalize;
+}
+
+.champion-modal-hero p {
+margin-top: 20px;
+color: #D0CEDD;
+font-size: 14px;
+line-height: 1.8;
+}
+
+/* Etiquetas de clases del campeón. */
+.champion-modal-tags {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+}
+
+.champion-modal-tags span {
+padding: 6px 12px;
+border: 1px solid rgba(181,169,255,0.3);
+border-radius: 20px;
+background: rgba(139,124,255,0.15);
+color: #B5A9FF;
+font-size: 12px;
+}
+
+/* Contenido interior del modal. */
+.champion-modal-content {
+display: flex;
+flex-direction: column;
+gap: 38px;
+padding: 35px;
+}
+
+/* Cabeceras de las secciones. */
+.champion-section-heading {
+display: flex;
+align-items: center;
+gap: 13px;
+margin-bottom: 22px;
+color: #B5A9FF;
+}
+
+.champion-section-heading h3 {
+margin: 0;
+color: #E7E5F2;
+font-size: 20px;
+}
+
+.champion-section-heading p {
+margin: 4px 0 0;
+color: #A3A1B8;
+font-size: 12px;
+}
+
+/* Cuadrícula de estadísticas. */
+.champion-stats-grid {
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 12px;
+}
+
+.champion-stat-card {
+display: flex;
+flex-direction: column;
+gap: 9px;
+padding: 17px;
+border: 1px solid #303147;
+border-radius: 10px;
+background: #222438;
+}
+
+.champion-stat-name {
+display: flex;
+align-items: center;
+gap: 8px;
+color: #A3A1B8;
+font-size: 12px;
+}
+
+.champion-stat-name svg {
+color: #B5A9FF;
+}
+
+.champion-stat-card strong {
+font-size: 23px;
+color: #E7E5F2;
+}
+
+.champion-stat-growth {
+color: #8F89B1;
+font-size: 11px;
+}
+
+/* Lista de habilidades. */
+.champion-abilities-list {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.champion-ability-card {
+display: flex;
+align-items: flex-start;
+gap: 18px;
+padding: 18px;
+border: 1px solid #303147;
+border-radius: 10px;
+background: #222438;
+}
+
+.champion-ability-icon {
+position: relative;
+flex-shrink: 0;
+width: 64px;
+height: 64px;
+}
+
+.champion-ability-icon img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+border-radius: 8px;
+}
+
+.champion-ability-icon span {
+position: absolute;
+right: -7px;
+bottom: -7px;
+display: flex;
+align-items: center;
+justify-content: center;
+width: 23px;
+height: 23px;
+border: 2px solid #222438;
+border-radius: 50%;
+background: #8B7CFF;
+color: white;
+font-size: 11px;
+font-weight: 700;
+}
+
+.champion-ability-info {
+flex: 1;
+min-width: 0;
+}
+
+.champion-ability-type {
+color: #A99BFF;
+font-size: 10px;
+font-weight: 700;
+letter-spacing: 1px;
+}
+
+.champion-ability-info h4 {
+margin: 5px 0 8px;
+font-size: 16px;
+}
+
+.champion-ability-info p {
+margin: 0;
+color: #B5B3C6;
+font-size: 13px;
+line-height: 1.7;
+}
+
+.champion-ability-details {
+display: flex;
+flex-wrap: wrap;
+gap: 15px;
+margin-top: 12px;
+color: #8F89B1;
+font-size: 11px;
+}
+
+/* Indicador de carga. */
+.champion-modal-loading {
+min-height: 300px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 16px;
+color: #B5A9FF;
+}
+
+.champion-loading-icon {
+animation: champion-spin 1s linear infinite;
+}
+
+@keyframes champion-spin {
+to {
+transform: rotate(360deg);
+}
+}
+
+/* Adaptación a pantallas pequeñas. */
+@media (max-width: 760px) {
+.champion-modal-overlay {
+padding: 8px;
+}
+
+.champion-modal {
+max-height: 96vh;
+}
+
+.champion-modal-hero {
+min-height: 330px;
+}
+
+.champion-modal-hero-content {
+padding: 35px 22px;
+}
+
+.champion-modal-hero h2 {
+font-size: 34px;
+}
+
+.champion-modal-content {
+padding: 22px 16px;
+}
+
+.champion-stats-grid {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.champion-ability-card {
+gap: 12px;
+padding: 13px;
+}
+
+.champion-ability-icon {
+width: 48px;
+height: 48px;
+}
+}
+
+
+/* =========================================
+DISEÑO RESPONSIVE
+========================================= */
+
+/* Adaptaciones para pantallas pequeñas. */
+@media (max-width: 760px) {
+
+/* Reducimos los márgenes del contenido. */
+.champions-page {
+padding: 22px 16px;
+}
+
+/* Permitimos que la cabecera se adapte al espacio disponible. */
+.champions-header {
+align-items: flex-start;
+gap: 15px;
+}
+
+/* Reducimos ligeramente el contador. */
+.champions-total {
+font-size: 11px;
+}
+
+/* Mostramos tarjetas más pequeñas en dispositivos móviles. */
+.champions-grid {
+grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+gap: 10px;
+}
+}
